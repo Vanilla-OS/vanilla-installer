@@ -36,7 +36,7 @@ _REL_VAR_LINKS = ["home", "mnt", "root", "srv"]
 _ROOT_GRUB_CFG = """insmod gzio
 insmod part_gpt
 insmod ext2
-linux   (lvm/vos--root-init)/vos-a/vmlinuz-%s root=%s quiet splash bgrt_disable $vt_handoff lsm=integrity
+linux   (lvm/vos--root-init)/vos-a/vmlinuz-%s root=%s quiet splash bgrt_disable $vt_handoff lockdown=integrity lsm=integrity,lockdown,bpf kexec_load_disabled=1 iommu.passthrough=0
 initrd  (lvm/vos--root-init)/vos-a/initrd.img-%s
 """
 
